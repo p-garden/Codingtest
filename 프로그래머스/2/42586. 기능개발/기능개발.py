@@ -1,19 +1,20 @@
+import math
 def solution(progresses, speeds):
     answer = []
-    tf = 0
-    while tf < len(speeds):
-        temp=0
-        for i in range(len(speeds)):
-            progresses[i] += speeds[i]
-        if progresses[tf] >= 100:
-            temp+=1
-            tf+=1
-            for j in range(tf,len(speeds)):
-                if progresses[j] >= 100:
-                    temp +=1 
-                    tf+=1
-                else:
-                    break
-        if temp>0:
-            answer.append(temp)
+    days = []
+    for p,s in zip(progresses,speeds):
+        remain = math.ceil((100-p) /s)
+        days.append(remain)
+        
+    cnt=1
+    comp=days[0]
+    for day in days[1:]:
+        if comp >= day:
+            cnt+=1
+        else:
+            answer.append(cnt)
+            cnt=1
+            comp = day
+    answer.append(cnt)
+    
     return answer
