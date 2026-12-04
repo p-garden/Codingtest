@@ -1,10 +1,7 @@
 def solution(arr):
     answer = []
-    prev = None
-    
-    for i in arr:
-        if i != prev:
-            answer.append(i)
-            prev =  i
-            
+    answer.append(arr[0])
+    for a in arr:
+        if answer and answer[-1] != a:
+            answer.append(a)
     return answer
