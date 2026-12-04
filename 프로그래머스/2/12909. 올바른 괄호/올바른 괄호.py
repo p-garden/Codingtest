@@ -1,7 +1,7 @@
 def solution(s):
-    stack = []
+    stack =[]
     for i in s:
-        if i == '(':
+        if i =='(':
             stack.append(i)
         else:
             if stack:
@@ -10,5 +10,4 @@ def solution(s):
                 return False
     if stack:
         return False
-    
     return True
